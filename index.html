@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Playlist Musical</title>
+</head>
+
+<body>
+    <h1>Gerenciador de Playlist Musical</h1>
+    <p>Título <input type="text" id="ipt_titulo"></p>
+    <p>Banda <input type="text" id="ipt_banda"></p>
+    <p>Duração <input type="text" id="ipt_duracao"></p>
+    <p>Ano <input type="text" id="ipt_ano"></p>
+    <p>Avaliações <input type="text" id="ipt_avaliacoes" placeholder="Digite todas as avaliações separadas por vírgula">
+    </p>
+    <p>Integrantes <input type="text" id="ipt_integrantes"
+            placeholder="Digite todos os integrantes separados por vírgula"></p>
+
+
+    <button onclick="adicionarMusica()">Adicionar</button>
+    <button onclick="listarMusicas()">Listar todas as músicas</button>
+    <button onclick="removerMusica()">Remover música pelo título</button>
+    <button onclick="atualizarAnoLancamento()">Atualizar ano de lançamento</button>
+    <button onclick="mediaAvaliacoes()">Ver média de avaliações</button>
+    <button onclick="buscarBandaPorIntegrante()">Buscar Banda Por Integrante</button>
+
+
+    <div id="resultado"></div>
+</body>
+<script src="dados.js"></script>
+<script>
+
+    function adicionarMusica() {
+        let titulo = ipt_titulo.value;
+        let banda = ipt_banda.value;
+        let duracao = ipt_duracao.value;
+        let ano = Number(ipt_ano.value);
+        let avaliacoesDigitadas = ipt_avaliacoes.value;
+        let integrantesDigitados = ipt_integrantes.value;
+
+        const avaliacoes = avaliacoesDigitadas.split(",");
+        const integrantes = integrantesDigitados.split(",");
+
+        let musica = {
+            "titulo": titulo,
+            "banda": banda,
+            "duracao": duracao,
+            "anoLancamento": ano,
+            "avaliacoes": avaliacoes,
+            "integrantes": integrantes
+        }
+
+        musicas.push(musica);
+
+        resultado.innerHTML = `<p>Música ${musica.titulo} adicionada à playlist!</p>`;
+    }
+
+    function listarMusicas() {
+        resultado.innerHTML = "";
+
+        for (let i = 0; i < musicas.length; i++) {
+            resultado.innerHTML += `
+            <p>----------------------------------------------------------------</p>
+            <p>Título: ${musicas[i].titulo} </p> 
+            <p>Banda: ${musicas[i].banda} </p>
+            <p>Duração: ${musicas[i].duracao} </p> 
+            <p>Ano: ${musicas[i].anoLancamento}</p>
+            <p>Avaliações: ${musicas[i].avaliacoes}</p> 
+            <p>Integrantes: ${musicas[i].integrantes}</p>
+            `;
+        }
+    }
+
+    function removerMusica() {
+        let titulo = ipt_titulo.value;
+
+        for (let i = 0; i < musicas.length; i++) {
+            if (musicas[i].titulo.toLowerCase() == titulo.toLowerCase()) {
+                musicas.splice(i, 1);
+            }
+        }
+
+        resultado.innerHTML = `<p>Música ${titulo} removida da playlist!</p>`;
+    }
+
+    function atualizarAnoLancamento() {
+        let titulo = ipt_titulo.value;
+        let ano = ipt_ano.value;
+
+        for (let i = 0; i < musicas.length; i++) {
+            if (musicas[i].titulo.toLowerCase() == titulo.toLowerCase()) {
+                musicas[i].anoLancamento = ano;
+            }
+        }
+    }
+
+    function mediaAvaliacoes() {
+        let titulo = ipt_titulo.value;
+        let soma = 0;
+        let quantidadeAvaliacoes = 0;
+
+        for (let i = 0; i < musicas.length; i++) {
+            if (musicas[i].titulo.toLowerCase() == titulo.toLowerCase()) {
+                for (let j = 0; j < musicas[i].avaliacoes.length; j++) {
+                    soma += Number(musicas[i].avaliacoes[j]);
+                    quantidadeAvaliacoes++;
+                }
+            }
+        }
+
+        media = soma / quantidadeAvaliacoes;
+
+        resultado.innerHTML = `<p>Média de Avaliações da Música ${titulo}: ${media}</p>`;
+    }
+
+    function buscarBandaPorIntegrante() {
+        let integrante = ipt_integrantes.value;
+
+        for (let i = 0; i < musicas.length; i++) {
+
+            for (let j = 0; j < musicas[i].integrantes.length; j++) {
+                if(musicas[i].integrantes[j].toLowerCase() == integrante.toLowerCase()){
+                    resultado.innerHTML = `<p>O integrante ${integrante} faz parte da banda ${musicas[i].banda}</p>`;
+                }
+            }
+
+        }
+    }
+
+
+</script>
+
+</html>
